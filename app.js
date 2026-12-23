@@ -250,7 +250,7 @@ function start(isRetry) {
   audio.src = current.url;
   audio.play().catch((e) => {
     if (mine !== token) return;
-    if (e.name === 'NotAllowedError') { stop(); } else fail();
+    if (e.name === 'NotAllowedError') { stop(); state = 'blocked'; drawState(); } else fail();
   });
   waitTimer = setTimeout(() => mine === token && fail(), 15000);
 }
@@ -310,7 +310,7 @@ function drawState() {
   const st = $('status');
   st.className = state === 'bad' ? 'bad' : '';
   st.textContent = volumeMode ? `Volume ${Math.round(audio.volume * 100)}%`
-    : { idle: 'Stopped', tuning: 'Tuning…', live: 'On air', bad: 'No signal. Try the next station.' }[state];
+    : { idle: 'Stopped', blocked: 'Tap play to listen', tuning: 'Tuning…', live: 'On air', bad: 'No signal. Try the next station.' }[state];
   $('play').classList.toggle('on', wantPlay);
   $('play').setAttribute('aria-label', wantPlay ? 'Stop' : 'Play');
   $('mini').classList.toggle('on', state === 'live');
