@@ -31,15 +31,3 @@ Run `python -m http.server 8123` in this folder, then open http://localhost:8123
 - In December 2026, Micronesia, Saint Kitts and Nevis, Solomon Islands,
   São Tomé and Príncipe, and Timor-Leste had no https streams listed. They fill in if stations are added.
 - Stations are run by third parties, so some will be offline or restricted by region.
-
-## Also here: Price Watcher
-
-A second r1 creation in [`prices/`](prices/): live stock and crypto prices with up or down arrows and charts.
-Stocks come from CNBC's public quote feed (refreshed every 30 seconds) and coins from CoinGecko (every 60 seconds). No API key.
-
-- List: wheel moves, side button opens, + adds a stock or coin.
-- Price screen: wheel goes to the next item, side button changes the chart range, the star stops watching, hold goes back.
-- Coins compare with 24 hours ago; stocks compare with the previous close.
-- CNBC's feed is unofficial, so it could change or stop without notice.
-
-Install it from https://ajisrawi.github.io/r1-world-radio/prices/install.html.
