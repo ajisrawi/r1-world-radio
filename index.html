@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=240, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>World Radio</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="title" dir="auto">World Radio</h1>
+    <button id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+  </header>
+
+  <main id="browse">
+    <form id="searchForm" hidden>
+      <input id="q" type="search" dir="auto" placeholder="Country or station" autocomplete="off" enterkeyhint="search" aria-label="Country or station">
+      <button type="submit">Go</button>
+    </form>
+    <div id="list"></div>
+  </main>
+
+  <main id="player" hidden>
+    <div id="dial" aria-hidden="true"><div id="strip"></div><i id="needle"></i></div>
+    <div id="info">
+      <p id="place"></p>
+      <h2 id="name" dir="auto"></h2>
+      <p id="status" role="status"></p>
+    </div>
+    <div id="controls">
+      <button id="fav" aria-label="Save station" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></button>
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg></button>
+      <button id="vol" aria-label="Use wheel for volume" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+    </div>
+  </main>
+
+  <button id="mini" hidden><i></i><span id="miniName" dir="auto"></span></button>
+</div>
+<audio id="audio" preload="none"></audio>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

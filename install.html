@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install World Radio on r1</title>
+<script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+<style>
+body { margin: 0; padding: 32px 16px; background: #0e3438; color: #f3e8cc; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 420px; margin: 0 auto; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+label { display: block; margin: 20px 0 6px; }
+input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; border: 0; border-radius: 6px; background: #f3e8cc; color: #2a2115; }
+#qr { margin: 20px 0; padding: 16px; background: #fff; border-radius: 6px; width: fit-content; }
+#qr:empty { display: none; }
+#msg { color: #ffab98; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Install World Radio on r1</h1>
+  <p>Scan this code with the r1 camera, then confirm on the device.</p>
+  <label for="url">Web address of the app</label>
+  <input id="url" type="url" placeholder="https://example.com/radio/">
+  <p id="msg" role="status"></p>
+  <div id="qr"></div>
+</main>
+<script>
+const input = document.getElementById('url'), msg = document.getElementById('msg'), box = document.getElementById('qr');
+function draw() {
+  box.textContent = ''; msg.textContent = '';
+  let url;
+  try { url = new URL(input.value); } catch {}
+  if (!url || url.protocol !== 'https:') { msg.textContent = 'Enter the https address where the app is hosted.'; return; }
+  if (!window.QRCodeStyling) { msg.textContent = 'The QR code library did not load. Check your connection and reload.'; return; }
+  const data = JSON.stringify({
+    title: 'World Radio', url: url.href, description: 'Live radio from every country',
+    iconUrl: new URL('icon.png', url).href, themeColor: '#0e3438',
+  });
+  new QRCodeStyling({ width: 300, height: 300, data, qrOptions: { errorCorrectionLevel: 'M' } }).append(box);
+}
+if (location.protocol === 'https:') input.value = new URL('./', location.href).href;
+input.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>
